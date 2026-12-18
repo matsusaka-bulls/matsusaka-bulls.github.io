@@ -52,12 +52,15 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 .hero h1{font:700 clamp(46px,8vw,96px)/.95 Oswald,sans-serif;margin:0;letter-spacing:.01em}
 .hero h1 small{display:block;font-size:.34em;color:var(--red2);letter-spacing:.08em;margin-bottom:12px}
 .hero p{font-size:17px;max-width:30em;color:#ddd;margin:22px 0 30px}
-.hero .logo{justify-self:center;width:min(440px,100%);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.hero figure{margin:0;justify-self:center;position:relative;width:min(420px,100%)}
+.hero figure .photo{width:100%;aspect-ratio:4/5;object-fit:cover;border:4px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.hero figure .logo{position:absolute;left:-36px;bottom:-30px;width:132px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.hero figcaption{font-size:13px;color:#bbb;margin-top:10px;text-align:right}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border:2px solid var(--red)}
 .btn.line{background:transparent;border-color:#fff}
 .btn:hover,.btn:focus-visible{background:var(--red2);border-color:var(--red2);outline:none}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:left}.hero .logo{grid-row:1;width:min(260px,70%)}.hero::before{background:linear-gradient(160deg,transparent 0 62%,var(--red) 62% 64%,#1c1c1c 64%)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:left}.hero figure{grid-row:1;width:min(300px,78%)}.hero figure .logo{width:96px;left:-24px;bottom:-22px}.hero::before{background:linear-gradient(160deg,transparent 0 62%,var(--red) 62% 64%,#1c1c1c 64%)}}
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
@@ -65,7 +68,7 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
     <p>松阪市を拠点に、小学生を中心として活動しているフェンシングクラブです。少人数で一人ひとりに目が届く指導を大切にし、強いクラブづくりを目指しています。</p>
     <div class="btns"><a class="btn" href="#join">入会・体験のご相談</a><a class="btn line" href="#sponsors">スポンサーのご案内</a></div>
   </div>
-  <img class="logo" src="img/logo.svg" alt="Matsusaka Bulls のエンブレム">
+  <figure><img class="photo" src="img/hero.webp" alt="試合前に円陣を組む Matsusaka Bulls の選手たち"><img class="logo" src="img/logo.svg" alt="Matsusaka Bulls のエンブレム"><figcaption>第2回三重県フェンシング大会（2026年12月）</figcaption></figure>
 </div></section>
 
 <style>
@@ -116,6 +119,13 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 #newsList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
 .post{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column}
 .post img{aspect-ratio:3/2;object-fit:cover;width:100%;border-bottom:2px solid var(--ink)}
+.post.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.post.wide .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);border-right:2px solid var(--ink)}
+.post.wide .gal img{border:0;height:100%}
+.post.wide .gal img:first-child{grid-column:1/-1}
+.post.wide .in{padding:24px 26px}
+.post.wide h3{font-size:22px}
+@media(max-width:760px){.post.wide{grid-template-columns:1fr}.post.wide .gal{border-right:0;border-bottom:2px solid var(--ink)}}
 .post .in{padding:18px 20px 22px}
 .post .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}
 .tag{background:var(--red);color:#fff;font-weight:700;padding:2px 10px;border-radius:2px}
@@ -207,8 +217,8 @@ footer b{color:#fff}
   const draw = () => {
     const rows = posts.filter(p => cur === "すべて" || p.type === cur);
     list.innerHTML = rows.length ? rows.map(p => `
-      <article class="post">
-        ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.title)}" loading="lazy">` : ""}
+      <article class="post${Array.isArray(p.photos) && p.photos.length ? " wide" : ""}">
+        ${Array.isArray(p.photos) && p.photos.length ? `<div class="gal">${p.photos.map(src => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`).join("")}</div>` : p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.title)}" loading="lazy">` : ""}
         <div class="in">
           <div class="meta"><span class="tag">${esc(p.type)}</span><time>${fmt(p.date)}</time></div>
           <h3>${esc(p.title)}</h3>
