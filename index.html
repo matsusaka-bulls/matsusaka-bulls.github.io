@@ -41,7 +41,7 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
   <a class="brand" href="#top"><img src="img/logo.svg" alt="">
   <span>MATSUSAKA BULLS</span></a>
   <nav aria-label="ページ内メニュー">
-    <a href="#about">クラブ紹介</a><a href="#practice">練習</a><a href="#news">最新情報</a><a href="#join">入会案内</a><a href="#sponsors">スポンサー</a><a href="#contact">お問い合わせ</a>
+    <a href="#news">最新情報</a><a href="#about">クラブ紹介</a><a href="#practice">練習</a><a href="#join">入会案内</a><a href="#sponsors">スポンサー</a><a href="#contact">お問い合わせ</a>
   </nav>
 </div></header>
 
@@ -69,46 +69,6 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
     <div class="btns"><a class="btn" href="#join">入会・体験のご相談</a><a class="btn line" href="#sponsors">スポンサーのご案内</a></div>
   </div>
   <figure><img class="photo" src="img/hero.webp" alt="試合前に円陣を組む Matsusaka Bulls の選手たち"><img class="logo" src="img/logo.svg" alt="Matsusaka Bulls のエンブレム"><figcaption>第2回三重県フェンシング大会（2026年12月）</figcaption></figure>
-</div></section>
-
-<style>
-.about .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
-.about .cell{background:var(--wht);padding:26px 24px}
-.about .cell b{display:block;font:700 30px/1.1 Oswald,"Noto Sans JP",sans-serif;color:var(--red);margin-bottom:8px}
-.about .cell p{margin:0;color:var(--mute)}
-</style>
-<section class="about" id="about"><div class="wrap">
-  <h2>ABOUT</h2><p class="sub">クラブ紹介</p>
-  <div class="grid">
-    <div class="cell"><b>松阪市</b><p>拠点は松阪市内。地元・松阪の名前を背負って活動しています。</p></div>
-    <div class="cell"><b>基礎から試合まで</b><p>基礎からていねいに、試合で勝てる技術を身につけます。</p></div>
-    <div class="cell"><b>少人数・質重視</b><p>会員をむやみに増やさず、一人ひとりに手が届く指導を続けています。</p></div>
-    <div class="cell"><b>一般社団法人</b><p>2025年11月に法人化。地域のクラブとして、透明な運営に取り組んでいます。</p></div>
-  </div>
-</div></section>
-
-<style>
-.practice{background:var(--blk);color:var(--wht)}
-.practice .sub{color:var(--red2)}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
-.day{border:2px solid #333;border-top:6px solid var(--red);padding:22px 20px;background:#161616}
-.day .d{font:700 44px/1 "Noto Sans JP",sans-serif}
-.day .t{font:700 30px/1.2 Oswald,sans-serif;color:var(--red2);margin-top:8px}
-.practice ul{margin:0;padding-left:1.2em;color:#ccc}
-@media(max-width:600px){.days{grid-template-columns:1fr}.day{display:flex;align-items:baseline;gap:20px}.day .t{margin:0}}
-</style>
-<section class="practice" id="practice"><div class="wrap">
-  <h2>PRACTICE</h2><p class="sub">練習日程</p>
-  <div class="days">
-    <div class="day"><div class="d">水</div><div class="t">18:30〜</div></div>
-    <div class="day"><div class="d">金</div><div class="t">18:30〜</div></div>
-    <div class="day"><div class="d">土</div><div class="t">17:00〜</div></div>
-  </div>
-  <ul>
-    <li>会場は松阪市内の体育館です。詳しい場所はお問い合わせください。</li>
-    <li>コーチによるパーソナルレッスン（予約制・1回15分）も行っています。</li>
-    <li>練習日程は大会や会場の都合で変わることがあります。会員の方へは公式LINEでお知らせします。</li>
-  </ul>
 </div></section>
 
 <style>
@@ -140,6 +100,46 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 </div></section>
 
 <style>
+.about .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.about .cell{background:var(--wht);padding:26px 24px}
+.about .cell b{display:block;font:700 clamp(22px,2.3vw,28px)/1.1 Oswald,"Noto Sans JP",sans-serif;color:var(--red);margin-bottom:8px;white-space:nowrap}
+.about .cell p{margin:0;color:var(--mute)}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <h2>ABOUT</h2><p class="sub">クラブ紹介</p>
+  <div class="grid">
+    <div class="cell"><b>松阪市</b><p>拠点は松阪市内。地元・松阪の名前を背負って活動しています。</p></div>
+    <div class="cell"><b>基礎から試合まで</b><p>基礎からていねいに、試合で勝てる技術を身につけます。</p></div>
+    <div class="cell"><b>少人数・質重視</b><p>会員をむやみに増やさず、一人ひとりに手が届く指導を続けています。</p></div>
+    <div class="cell"><b>一般社団法人</b><p>2025年11月に法人化。地域のクラブとして、透明な運営に取り組んでいます。</p></div>
+  </div>
+</div></section>
+
+<style>
+.practice{background:var(--blk);color:var(--wht)}
+.practice .sub{color:var(--red2)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.day{border:2px solid #333;border-top:6px solid var(--red);padding:22px 20px;background:#161616}
+.day .d{font:700 44px/1 "Noto Sans JP",sans-serif}
+.day .t{font:700 30px/1.2 Oswald,sans-serif;color:var(--red2);margin-top:8px}
+.practice ul{margin:0;padding-left:1.2em;color:#ccc}
+@media(max-width:600px){.days{grid-template-columns:1fr}.day{display:flex;align-items:baseline;gap:20px}.day .t{margin:0}}
+</style>
+<section class="practice" id="practice"><div class="wrap">
+  <h2>PRACTICE</h2><p class="sub">練習日程</p>
+  <div class="days">
+    <div class="day"><div class="d">水</div><div class="t">18:30〜</div></div>
+    <div class="day"><div class="d">金</div><div class="t">18:30〜</div></div>
+    <div class="day"><div class="d">土</div><div class="t">17:00〜</div></div>
+  </div>
+  <ul>
+    <li>主な練習会場は、三重県立松阪あゆみ特別支援学校の体育館です。</li>
+    <li>コーチによるパーソナルレッスン（予約制・1回15分）も行っています。</li>
+    <li>練習日程は大会や会場の都合で変わることがあります。会員の方へは公式LINEでお知らせします。</li>
+  </ul>
+</div></section>
+
+<style>
 .join{background:var(--wht)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s;margin-bottom:28px}
 .step{padding:22px 22px 22px 0;border-top:4px solid var(--ink);margin-right:16px}
@@ -153,7 +153,7 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 <section class="join" id="join"><div class="wrap">
   <h2>JOIN US</h2><p class="sub">入会案内</p>
   <div class="steps">
-    <div class="step"><span>STEP 1</span><b>お問い合わせ</b><p>公式LINEまたはメールでご連絡ください。</p></div>
+    <div class="step"><span>STEP 1</span><b>お問い合わせ</b><p>公式LINEまたはInstagramでご連絡ください。</p></div>
     <div class="step"><span>STEP 2</span><b>見学・体験</b><p>練習の様子を見ていただき、実際に体験できます。</p></div>
     <div class="step"><span>STEP 3</span><b>入会手続き</b><p>入会案内をお渡しし、手続きのご説明をします。</p></div>
   </div>
@@ -161,22 +161,30 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 </div></section>
 
 <style>
-.sponsors{background:#0f1b2b;color:#fff}
-.sponsors .sub{color:#ff6a72}
-.sponsors .board{border:2px solid #2a3a52;border-radius:4px;overflow:hidden;margin-bottom:26px}
-.sponsors .call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--red);padding:24px 26px;border-radius:4px}
+.sponsors{background:var(--wht)}
+.sponsors .lead{margin:0 0 26px;color:var(--mute)}
+.sp-main{max-width:760px;margin:0 auto 28px;border:2px solid var(--ink);background:#fff;padding:28px;text-align:center}
+.sp-main img{width:100%;max-width:620px;margin:0 auto}
+.sp-label{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:2px 12px;border-radius:2px;margin-bottom:12px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:28px}
+.sp-card{border:2px solid #d8d8d8;background:#fff;height:120px;display:flex;align-items:center;justify-content:center;padding:16px 20px}
+.sp-card img{max-height:72px;max-width:100%;width:auto;object-fit:contain}
+.sp-goods h3{font-size:16px;margin:0 0 10px}
+.sponsors .call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--red);color:#fff;padding:24px 26px;border-radius:4px;margin-top:8px}
 .sponsors .call h3{margin:0 0 4px;font-size:20px}
 .sponsors .call p{margin:0;color:#ffe3e4}
 .sponsors .call .btn{background:#fff;color:var(--red);border-color:#fff}
-@media(max-width:640px){.sponsors .call{grid-template-columns:1fr}}
+@media(max-width:640px){.sponsors .call{grid-template-columns:1fr}.sp-card{height:100px}.sp-card img{max-height:60px}}
 </style>
 <section class="sponsors" id="sponsors"><div class="wrap">
   <h2>SPONSORS</h2><p class="sub">クラブを支えてくださる皆さま</p>
-  <p>メインスポンサーの株式会社ユタカ開発さまをはじめ、多くの企業・団体の皆さまに支えていただいています。心より感謝申し上げます。</p>
-  <div class="board"><img src="img/sponsors.webp" alt="スポンサー：株式会社ユタカ開発、セントラルトレードジャパン株式会社、Sugino Toyohashi、三重 倉田予備車検場、EARL GREY HAIR SALON、Tsujii Sports、開運厄除観音 岡寺山継松寺"></div>
+  <p class="lead">多くの企業・団体の皆さまに、クラブの活動を支えていただいています。心より感謝申し上げます。</p>
+  <div class="sp-main"><img src="img/sponsors/yutaka.webp" alt="株式会社ユタカ開発"></div>
+  <div class="sp-grid" id="spGrid"></div>
+  <div class="sp-goods"><h3>物品のご提供</h3><div class="sp-grid" id="spGoods"></div></div>
   <div class="call">
     <div><h3>スポンサーを募集しています</h3><p>松阪の子どもたちのフェンシング環境づくりを、一緒に支えていただけませんか。</p></div>
-    <a class="btn" href="#contact">お問い合わせ</a>
+    <a class="btn" href="mailto:matsusaka.bulls@gmail.com">メールでお問い合わせ</a>
   </div>
 </div></section>
 
@@ -190,8 +198,8 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 <section class="contact" id="contact"><div class="wrap">
   <h2>CONTACT</h2><p class="sub">お問い合わせ</p>
   <div class="cards">
-    <div class="card"><h3>公式LINE</h3><p>入会・体験のご相談、各種お問い合わせはこちらから。</p><a class="btn" href="https://line.me/R/ti/p/@833msygd" id="lineBtn">友だち追加</a><p style="margin:10px 0 0;font-weight:700">LINE ID：@833msygd</p></div>
-    <div class="card"><h3>メール</h3><p>スポンサーや取材のご相談はメールでも受け付けています。</p><a class="btn" href="mailto:matsusaka.bulls@gmail.com">メールを送る</a><p style="margin:10px 0 0;font-weight:700;overflow-wrap:anywhere">matsusaka.bulls@gmail.com</p></div>
+    <div class="card"><h3>入会・体験のご相談</h3><p>見学・体験や入会についてのお問い合わせは、公式LINEまたはInstagramからどうぞ。</p><div class="btns"><a class="btn" href="https://line.me/R/ti/p/@833msygd" id="lineBtn">公式LINE</a><a class="btn" href="https://www.instagram.com/matsusaka_bulls/">Instagram</a></div><p style="margin:10px 0 0;font-weight:700">LINE ID：@833msygd ／ Instagram：@matsusaka_bulls</p></div>
+    <div class="card"><h3>企業・スポンサーの皆さま</h3><p>ご支援・ご協賛、取材などのご相談はメールでお問い合わせください。</p><a class="btn" href="mailto:matsusaka.bulls@gmail.com">メールを送る</a><p style="margin:10px 0 0;font-weight:700;overflow-wrap:anywhere">matsusaka.bulls@gmail.com</p></div>
   </div>
 </div></section>
 
@@ -210,6 +218,19 @@ footer b{color:#fff}
   const TYPES = ["すべて", "お知らせ", "練習風景", "試合風景", "試合結果", "募集"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmt = d => { const [y,m,dd] = String(d).split("-"); return y && m && dd ? `${y}.${m}.${dd}` : esc(d); };
+  const SPONSORS = [
+    {name: "三重 倉田予備車検場", logo: "img/sponsors/kurata.webp"},
+    {name: "開運厄除観音 岡寺山継松寺", logo: "img/sponsors/okadera.webp"},
+    {name: "EARL GREY HAIR SALON", logo: "img/sponsors/earlgrey.webp"},
+    {name: "セントラルトレードジャパン株式会社", logo: "img/sponsors/ctj.webp"},
+    {name: "Sugino Toyohashi", logo: "img/sponsors/sugino.webp"}
+  ];
+  const GOODS = [
+    {name: "Tsujii Sports", logo: "img/sponsors/tsujii.webp"}
+  ];
+  const card = x => `<div class="sp-card"><img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy"></div>`;
+  document.getElementById("spGrid").innerHTML = SPONSORS.map(card).join("");
+  document.getElementById("spGoods").innerHTML = GOODS.map(card).join("");
   const list = document.getElementById("newsList");
   const bar = document.getElementById("filters");
   let posts = [], cur = "すべて";
