@@ -75,7 +75,7 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 <section class="hero" id="top"><div class="wrap">
   <div>
     <h1><small>三重県松阪市のフェンシングクラブ</small>MATSUSAKA<br>BULLS</h1>
-    <p>松阪市を拠点に、小学生を中心として活動しているフェンシングクラブです。少人数で一人ひとりに目が届く指導を大切にし、強いクラブづくりを目指しています。</p>
+    <p>松阪市を拠点に活動しているフェンシングクラブです。フェンシングの楽しさや「できた！」という達成感を大切に、仲間や地域の皆さんとともに成長していきます。</p>
     <div class="btns"><a class="btn" href="#join">入会・体験のご相談</a><a class="btn line" href="#sponsors">スポンサーのご案内</a></div>
   </div>
   <figure><img class="photo" src="img/hero.webp" alt="試合前に円陣を組む Matsusaka Bulls の選手たち"><img class="logo" src="img/logo.svg" alt="Matsusaka Bulls のエンブレム"><figcaption>第2回三重県フェンシング大会<br>（2026年12月）</figcaption></figure>
@@ -123,9 +123,9 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
   <h2>ABOUT</h2><p class="sub">クラブ紹介</p>
   <div class="grid">
     <div class="cell"><b>松阪市</b><p>拠点は松阪市内。地元・松阪の名前を背負って活動しています。</p></div>
-    <div class="cell"><b>基礎から試合まで</b><p>基礎からていねいに、試合で勝てる技術を身につけます。</p></div>
-    <div class="cell"><b>少人数・質重視</b><p>会員をむやみに増やさず、一人ひとりに手が届く指導を続けています。</p></div>
-    <div class="cell"><b>一般社団法人</b><p>2025年11月に法人化。地域のクラブとして、透明な運営に取り組んでいます。</p></div>
+    <div class="cell"><b>楽しさと達成感</b><p>フェンシングを楽しむことを入り口に、「できた！」という達成感や、自分の目標に挑む経験を大切にしています。その積み重ねの先に、勝つ喜びがあると考えています。</p></div>
+    <div class="cell"><b>仲間と、地域と</b><p>学年や年齢を越えて、教え合い、励まし合える仲間がいます。保護者の皆さんや地域の企業・団体に支えられながら、松阪のクラブとして一緒に成長していきます。</p></div>
+    <div class="cell"><b>一般社団法人</b><p>2025年11月に法人化し、2026年度から松阪市スポーツ協会に加盟しています。子どもたちが安心して長く続けられるクラブを目指しています。</p></div>
   </div>
   <div class="mission">
     <h3>わたしたちが目指すこと</h3>
@@ -182,23 +182,27 @@ nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
 <style>
 .sponsors{background:var(--wht)}
 .sponsors .lead{margin:0 0 26px;color:var(--mute)}
-.sp-main{max-width:760px;margin:0 auto 28px;border:2px solid var(--ink);background:#fff;padding:28px;text-align:center}
-.sp-main img{width:100%;max-width:620px;margin:0 auto}
+.sp-main{max-width:560px;margin:0 auto 24px;border:2px solid var(--ink);background:#fff;padding:22px 28px;text-align:center}
+.sp-main img{width:100%;max-width:440px;margin:0 auto}
+.sp-main a{display:block}
 .sp-label{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:2px 12px;border-radius:2px;margin-bottom:12px}
-.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:28px}
-.sp-card{border:2px solid #d8d8d8;background:#fff;height:120px;display:flex;align-items:center;justify-content:center;padding:16px 20px}
-.sp-card img{max-height:72px;max-width:100%;width:auto;object-fit:contain}
-.sp-goods h3{font-size:16px;margin:0 0 10px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto 24px}
+#spGoods{grid-template-columns:minmax(0,245px);justify-content:center}
+.sp-card{border:1px solid #dcdcdc;background:#fff;height:92px;display:flex;align-items:center;justify-content:center;padding:14px 18px}
+.sp-card img{max-height:50px;max-width:88%;width:auto;object-fit:contain}
+.sp-card.round img{max-height:72px}
+a.sp-card:hover{border-color:var(--red)}
+.sp-goods h3{font-size:15px;margin:0 0 10px;text-align:center;color:var(--mute)}
 .sponsors .call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--red);color:#fff;padding:24px 26px;border-radius:4px;margin-top:8px}
 .sponsors .call h3{margin:0 0 4px;font-size:20px}
 .sponsors .call p{margin:0;color:#ffe3e4}
 .sponsors .call .btn{background:#fff;color:var(--red);border-color:#fff}
-@media(max-width:640px){.sponsors .call{grid-template-columns:1fr}.sp-card{height:100px}.sp-card img{max-height:60px}}
+@media(max-width:640px){.sponsors .call{grid-template-columns:1fr}.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#spGoods{grid-template-columns:minmax(0,calc(50% - 5px))}.sp-card{height:76px;padding:10px 12px}.sp-card img{max-height:40px}.sp-main{padding:16px 18px}}
 </style>
 <section class="sponsors" id="sponsors"><div class="wrap">
   <h2>SPONSORS</h2><p class="sub">クラブを支えてくださる皆さま</p>
   <p class="lead">多くの企業・団体の皆さまに、クラブの活動を支えていただいています。心より感謝申し上げます。</p>
-  <div class="sp-main"><img src="img/sponsors/yutaka.webp" alt="株式会社ユタカ開発"></div>
+  <div class="sp-main"><a href="https://www.yutaka-no1.co.jp/" target="_blank" rel="noopener"><img src="img/sponsors/yutaka.webp" alt="株式会社ユタカ開発"></a></div>
   <div class="sp-grid" id="spGrid"></div>
   <div class="sp-goods"><h3>物品のご提供</h3><div class="sp-grid" id="spGoods"></div></div>
   <div class="call">
@@ -228,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 footer b{color:#fff}
 </style>
 <footer><div class="wrap">
-  <div><b>一般社団法人 Matsusaka Bulls</b><br>三重県松阪市</div>
+  <div><b>一般社団法人 Matsusaka Bulls</b><br>三重県松阪市／松阪市スポーツ協会 加盟団体</div>
   <div>© 2026 Matsusaka Bulls</div>
 </div></footer>
 
@@ -239,15 +243,18 @@ footer b{color:#fff}
   const fmt = d => { const [y,m,dd] = String(d).split("-"); return y && m && dd ? `${y}.${m}.${dd}` : esc(d); };
   const SPONSORS = [
     {name: "三重 倉田予備車検場", logo: "img/sponsors/kurata.webp"},
-    {name: "開運厄除観音 岡寺山継松寺", logo: "img/sponsors/okadera.webp"},
-    {name: "EARL GREY HAIR SALON", logo: "img/sponsors/earlgrey.webp"},
+    {name: "Sugino Toyohashi", logo: "img/sponsors/sugino.webp", url: "https://kksugino.com/"},
     {name: "セントラルトレードジャパン株式会社", logo: "img/sponsors/ctj.webp"},
-    {name: "Sugino Toyohashi", logo: "img/sponsors/sugino.webp"}
+    {name: "開運厄除観音 岡寺山継松寺", logo: "img/sponsors/okadera.webp", url: "https://www.okadera.com/"},
+    {name: "EARL GREY HAIR SALON", logo: "img/sponsors/earlgrey.webp", url: "https://beauty.hotpepper.jp/slnH000263035/"},
+    {name: "【まつさか「すき！」発見団】すまいるイブ", logo: "img/sponsors/smilibu.webp", url: "https://www.instagram.com/smil.ibu_honaikoka2025/", round: true}
   ];
   const GOODS = [
-    {name: "Tsujii Sports", logo: "img/sponsors/tsujii.webp"}
+    {name: "Tsujii Sports", logo: "img/sponsors/tsujii.webp", url: "https://tsujiisports.com/"}
   ];
-  const card = x => `<div class="sp-card"><img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy"></div>`;
+  const card = x => x.url
+    ? `<a class="sp-card${x.round ? " round" : ""}" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy"></a>`
+    : `<div class="sp-card${x.round ? " round" : ""}"><img src="${esc(x.logo)}" alt="${esc(x.name)}" loading="lazy"></div>`;
   document.getElementById("spGrid").innerHTML = SPONSORS.map(card).join("");
   document.getElementById("spGoods").innerHTML = GOODS.map(card).join("");
   const list = document.getElementById("newsList");
