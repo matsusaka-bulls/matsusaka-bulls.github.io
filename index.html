@@ -67,7 +67,11 @@ header .bname b{font:700 21px Oswald,sans-serif;letter-spacing:.04em}
 .hero p{font-size:17px;max-width:30em;color:#ddd;margin:22px 0 30px}
 .hero figure{margin:0;justify-self:center;position:relative;width:min(420px,100%)}
 .hero .slides{position:relative;width:100%;aspect-ratio:4/5;border:4px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.6);background:#222;overflow:hidden}
-.hero .slides .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero .slides .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.hero .blinds{position:absolute;inset:0;display:flex;z-index:2;pointer-events:none}
+.hero .blinds span{position:relative;flex:1;height:100%;overflow:hidden;opacity:0;transform:translateX(24px);animation:blind .6s ease-out forwards;box-shadow:inset -1px 0 0 rgba(255,255,255,.55)}
+.hero .blinds img{position:absolute;top:0;height:100%;object-fit:cover;max-width:none}
+@keyframes blind{60%{box-shadow:inset -1px 0 0 rgba(255,255,255,.55)}to{opacity:1;transform:none;box-shadow:inset -1px 0 0 rgba(255,255,255,0)}}
 .hero .slides .photo.on{opacity:1}
 .hero figure .logo{position:absolute;left:-36px;bottom:-30px;width:132px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
 .hero figcaption{font-size:13px;color:#bbb;margin-top:10px;text-align:right;padding-left:110px}
@@ -86,10 +90,15 @@ header .bname b{font:700 21px Oswald,sans-serif;letter-spacing:.04em}
   <figure><div class="slides"><img class="photo on" src="img/hero.webp" alt="試合前に円陣を組む Matsusaka Bulls の選手たち" data-cap="第2回三重県フェンシング大会<br>（2026年12月）"><img class="photo" src="img/news/2026-12-06-5.webp" alt="賞状とメダルを手にする入賞した選手たち" data-cap="第2回三重県フェンシング大会<br>（2026年12月）" loading="lazy"><img class="photo" src="img/news/2026-12-06-2.webp?v=2" alt="大会で試合をする選手" data-cap="第2回三重県フェンシング大会<br>（2026年12月）" loading="lazy"><img class="photo" src="img/news/2026-12-06-3.webp?v=2" alt="大会で試合をする選手" data-cap="第2回三重県フェンシング大会<br>（2026年12月）" loading="lazy"><img class="photo" src="img/news/2026-12-06-1.webp" alt="整列する選手たち" data-cap="第2回三重県フェンシング大会<br>（2026年12月）" loading="lazy"><img class="photo" src="img/news/2026-12-06-4.webp" alt="ピストで試合をする選手" data-cap="第2回三重県フェンシング大会<br>（2026年12月）" loading="lazy"><img class="photo" src="img/news/2026-11-23-5.webp?v=2" alt="みのわもみじカップで試合をする選手" data-cap="第18回みのわもみじカップ<br>（2026年11月）" loading="lazy"><img class="photo" src="img/news/2026-11-23-2.webp" alt="試合の合間にみかんを食べる選手たち" data-cap="第18回みのわもみじカップ<br>（2026年11月）" loading="lazy"><img class="photo" src="img/news/2026-11-07-1.webp" alt="1周年記念パーティーの集合写真" data-cap="1周年記念パーティー<br>（2026年11月）" loading="lazy"></div><img class="logo" src="img/logo.svg" alt="Matsusaka Bulls のエンブレム"><figcaption id="heroCap">第2回三重県フェンシング大会<br>（2026年12月）</figcaption></figure>
 </div></section>
 <script>
-(()=>{const ps=[...document.querySelectorAll('.hero .slides .photo')],cap=document.getElementById('heroCap');
-if(ps.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-ps.forEach(p=>p.loading='eager');let i=0;
-setInterval(()=>{if(document.hidden)return;ps[i].classList.remove('on');i=(i+1)%ps.length;ps[i].classList.add('on');cap.innerHTML=ps[i].dataset.cap},5000)})();
+(()=>{const box=document.querySelector('.hero .slides'),ps=[...box.querySelectorAll('.photo')],cap=document.getElementById('heroCap');
+if(ps.length<2)return;const calm=false;
+ps.forEach(p=>p.loading='eager');let i=0,busy=false;const N=12,STEP=55,DUR=600;
+function go(){if(busy)return;const n=(i+1)%ps.length;if(calm){ps[i].classList.remove('on');ps[n].classList.add('on');cap.innerHTML=ps[n].dataset.cap;i=n;return}busy=true;const src=ps[n].currentSrc||ps[n].src,w=box.clientWidth;
+const bl=document.createElement('div');bl.className='blinds';
+for(let k=0;k<N;k++){const sp=document.createElement('span'),im=document.createElement('img');im.src=src;im.alt='';im.style.width=w+'px';im.style.left=(-k*w/N)+'px';sp.style.animationDelay=((N-1-k)*STEP)+'ms';sp.appendChild(im);bl.appendChild(sp)}
+box.appendChild(bl);cap.innerHTML=ps[n].dataset.cap;
+setTimeout(()=>{ps[i].classList.remove('on');ps[n].classList.add('on');bl.remove();i=n;busy=false},(N-1)*STEP+DUR+60)}
+setInterval(go,5000)})();
 </script>
 
 
