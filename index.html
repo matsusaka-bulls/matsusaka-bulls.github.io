@@ -156,6 +156,23 @@ setInterval(go,5000)})();
 </div></section>
 
 <style>
+.nums{background:var(--blk);color:#fff;padding:44px 0}
+.nums .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.nums .n{text-align:center;padding:10px 8px;border-left:1px solid #333}
+.nums .n:first-child{border-left:0}
+.nums .v{font:700 clamp(40px,5vw,60px)/1 Oswald,sans-serif;color:#fff}
+.nums .v span{font-size:.4em;margin-left:3px;color:var(--red2)}
+.nums .l{margin-top:8px;font-size:14px;color:#bbb}
+@media(max-width:700px){.nums .grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.nums .n:nth-child(3){border-left:0}}
+</style>
+<section class="nums" aria-label="数字で見る Matsusaka Bulls"><div class="wrap"><div class="grid">
+  <div class="n"><div class="v">15<span>名</span></div><div class="l">会員数</div></div>
+  <div class="n"><div class="v">3<span>名</span></div><div class="l">全国少年大会 出場</div></div>
+  <div class="n"><div class="v">4<span>名</span></div><div class="l">第2回三重県大会 入賞</div></div>
+  <div class="n"><div class="v">7<span>名</span></div><div class="l">指導スタッフ</div></div>
+</div></div></section>
+
+<style>
 .staff{background:var(--paper)}
 .staff-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
 .member{background:#fff;border:1px solid #ddd;display:flex;gap:16px;padding:20px;align-items:flex-start}
@@ -189,6 +206,11 @@ setInterval(go,5000)})();
 .day .d{font:700 44px/1 "Noto Sans JP",sans-serif}
 .day .t{font:700 30px/1.2 Oswald,sans-serif;color:var(--red2);margin-top:8px}
 .practice ul{margin:0;padding-left:1.2em;color:#ccc}
+.access{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:#161616;border:2px solid #333;border-left:6px solid var(--red);padding:20px 22px}
+.access small{font:700 13px Oswald,sans-serif;color:var(--red2);letter-spacing:.08em}
+.access b{display:block;font-size:18px;margin:2px 0 4px}
+.access p{margin:0;color:#ccc}.access .note{font-size:13px;color:#999;margin-top:6px}
+@media(max-width:600px){.access{grid-template-columns:1fr}}
 @media(max-width:600px){.days{grid-template-columns:1fr}.day{display:flex;align-items:baseline;gap:20px}.day .t{margin:0}}
 </style>
 <section class="practice" id="practice"><div class="wrap">
@@ -203,6 +225,7 @@ setInterval(go,5000)})();
     <li>コーチによるパーソナルレッスン（予約制・1回15分）も行っています。</li>
     <li>練習日程は大会や会場の都合で変わることがあります。会員の方へは公式LINEでお知らせします。</li>
   </ul>
+  <div class="access"><div><small>ACCESS</small><b>三重県立松阪あゆみ特別支援学校 体育館</b><p>三重県松阪市久保町1846-195</p><p class="note">駐車場・送迎の場所は、見学・体験のお申し込みのときにご案内します。</p></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E9%87%8D%E7%9C%8C%E7%AB%8B%E6%9D%BE%E9%98%AA%E3%81%82%E3%82%86%E3%81%BF%E7%89%B9%E5%88%A5%E6%94%AF%E6%8F%B4%E5%AD%A6%E6%A0%A1" target="_blank" rel="noopener">地図を開く</a></div>
 </div></section>
 
 <style>
@@ -325,8 +348,26 @@ a.sp-logo:hover,.sp-main a:hover{transform:translateY(-2px);opacity:.75}
   </div>
   <div class="call">
     <div><h3>スポンサーを募集しています</h3><p>松阪の子どもたちのフェンシング環境づくりを、一緒に支えていただけませんか。</p></div>
-    <a class="btn" href="mailto:matsusaka.bulls@gmail.com">メールでお問い合わせ</a>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="mailto:matsusaka.bulls@gmail.com">メールでお問い合わせ</a><a class="btn" href="docs/sponsor-flyer.pdf" target="_blank" rel="noopener" download>募集チラシ（PDF）</a></div>
   </div>
+</div></section>
+
+<style>
+.policy{background:var(--paper)}
+.policy ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.policy li{background:#fff;border:1px solid #ddd;border-left:5px solid var(--red);padding:16px 18px;font-size:15px}
+.policy li b{display:block;margin-bottom:4px}
+@media(max-width:700px){.policy ul{grid-template-columns:1fr}}
+</style>
+<section class="policy" id="policy"><div class="wrap">
+  <h2>SAFETY</h2><p class="sub">安全と写真掲載について</p>
+  <ul>
+    <li><b>スポーツ保険への加入</b>会員は全員、スポーツ安全協会のスポーツ安全保険に加入しています。</li>
+    <li><b>ケガの予防</b>練習のはじめに、しっかりウォーミングアップを行っています。</li>
+    <li><b>写真・お名前の掲載</b>入会時に掲載の同意をいただいた会員のみ掲載しています。学校名など、通っている場所が分かる情報は載せません。</li>
+    <li><b>他チームの方への配慮</b>大会などの写真で、他チームの選手・審判・観客の方の顔やお名前が写っている場合は、ぼかしを入れています。</li>
+    <li><b>掲載の取り下げ</b>掲載内容について削除などのご希望があれば、メールまたは公式LINEでお知らせください。すぐに対応します。</li>
+  </ul>
 </div></section>
 
 <style>
