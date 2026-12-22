@@ -144,13 +144,14 @@ setInterval(go,5000)})();
 <style>
 .sched{background:var(--wht)}
 .sched .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.sched li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:2px solid var(--ink);padding:16px 20px}
+.sched li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;background:#fff;border:2px solid var(--ink);padding:16px 20px}
 .sched .date{font:700 22px/1.15 Oswald,"Noto Sans JP",sans-serif}
 .sched .date small{display:block;font:700 12px "Noto Sans JP",sans-serif;color:var(--red);margin-top:4px}
 .sched b{display:block;font-size:18px}
 .sched .info{margin-top:4px;font-size:14px;color:var(--mute)}
 .sched .tag2{display:inline-block;margin-left:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;vertical-align:middle}
-@media(max-width:600px){.sched li{grid-template-columns:1fr;gap:6px}}
+.sched .sbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:4px;white-space:nowrap}.sched .sbtn:hover{background:var(--red2)}
+@media(max-width:600px){.sched li{grid-template-columns:1fr;gap:6px}.sched .sbtn{justify-self:start;margin-top:6px}}
 </style>
 <section class="sched" id="schedule" hidden><div class="wrap">
   <h2>SCHEDULE</h2><p class="sub">今後の予定</p>
@@ -164,7 +165,7 @@ const t=new Date();t.setHours(0,0,0,0);
 fetch("schedule.json",{cache:"no-store"}).then(r=>r.json()).then(a=>{
  const rows=a.filter(e=>d(e.end||e.start)>=t).sort((x,y)=>x.start.localeCompare(y.start));
  if(!rows.length)return;
- document.getElementById("schedList").innerHTML=rows.map(e=>`<li><div class="date">${f(e.start)}${e.end&&e.end!==e.start?`<br>〜${f(e.end)}`:""}</div><div><b>${esc(e.title)}${e.note?`<span class="tag2">${esc(e.note)}</span>`:""}</b><div class="info">${[e.place&&"場所："+esc(e.place),e.time&&"時間："+esc(e.time)].filter(Boolean).join("　")}</div></div></li>`).join("");
+ document.getElementById("schedList").innerHTML=rows.map(e=>`<li><div class="date">${f(e.start)}${e.end&&e.end!==e.start?`<br>〜${f(e.end)}`:""}</div><div><b>${esc(e.title)}${e.note?`<span class="tag2">${esc(e.note)}</span>`:""}</b><div class="info">${[e.place&&"場所："+esc(e.place),e.time&&"時間："+esc(e.time)].filter(Boolean).join("　")}</div>${e.bring?`<div class="info">持ち物：${esc(e.bring)}</div>`:""}</div>${e.link?`<a class="sbtn" href="${esc(e.link)}">${esc(e.linkText||"詳しく →")}</a>`:""}</li>`).join("");
  document.getElementById("schedule").hidden=false;}).catch(()=>{});})();
 </script>
 
